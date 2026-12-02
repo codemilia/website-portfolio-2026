@@ -10,20 +10,19 @@ const base = import.meta.env.BASE_URL.endsWith("/")
 
 const links = [
   { label: "Kontakt", href: `${base}contact` },
-  { label: "Datenschutz & Impressum", href: `${base}legal` },
+  { label: "Datenschutz", href: `${base}legal` },
+  { label: "Impressum", href: `${base}imprint` },
 ];
 
-// Replace the hrefs with your actual profiles.
+const email = "plessingemilia@gmail.com";
+
+
 const socials = [
   {
     label: "Instagram",
-    href: "https://www.instagram.com/your-profile",
+    handle: "takeupspace.withme",
+    href: "https://www.instagram.com/takeupspace.withme?bqrl=NTBmOWM1dWEyYXJp",
     icon: instagramIcon,
-  },
-  {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/in/your-profile",
-    icon: linkedinIcon,
   },
 ];
 ---
@@ -31,13 +30,21 @@ const socials = [
 <footer class="site-footer">
   <nav class="site-footer__nav" aria-label="Footer">
     <ul>
-      {links.map((link) => (
-        <li>
+      <li>
+        <a class="site-footer__link" href={links[0].href}>
+          {links[0].label}
+        </a>
+        <a class="site-footer__link site-footer__email" href={`mailto:${email}`}>
+          {email}
+        </a>
+      </li>
+      <li>
+      {links.slice(1).map((link) => (
           <a class="site-footer__link" href={link.href}>
             {link.label}
           </a>
-        </li>
       ))}
+      </li>
       <li>
         <ul class="site-footer__socials" aria-label="Social media">
           {socials.map((social) => (
@@ -47,9 +54,12 @@ const socials = [
                 href={social.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={social.label}
+                aria-label={social.handle ? undefined : social.label}
               >
                 <Fragment set:html={social.icon} />
+                {social.handle && (
+                  <span class="site-footer__link site-footer__social-handle">{social.handle}</span>
+                )}
               </a>
             </li>
           ))}
