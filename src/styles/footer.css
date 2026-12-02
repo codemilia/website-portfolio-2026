@@ -18,7 +18,6 @@
 
 
 .site-footer ul.site-footer__socials {
-  justify-content: center;
   gap: 0.75rem;
   margin: 0 1.1rem;
 
@@ -91,11 +90,17 @@
     flex: none;
   }
 
+  .site-footer__link {
+    text-align: center;
+  }
+
   .site-footer__socials {
     justify-content: center;
   }
 
-  .site-footer__social {
-    width: 44px;
-  }
+  /* .site-footer__social {
+    width: auto;
+    padding: 0;
+    gap: 0;
+  } */
 }
